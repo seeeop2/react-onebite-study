@@ -1,4 +1,4 @@
-import {createContext, useCallback, useReducer, useRef} from 'react';
+import {createContext, useCallback, useMemo, useReducer, useRef} from 'react';
 import './App.css';
 import Editor from './components/Editor';
 import Header from './components/Header';
@@ -42,7 +42,8 @@ function reducer(state, action) {
   }
 }
 
-export const TodoContext = createContext();
+export const TodoStateContext = createContext();
+export const TodoDispatchContext = createContext();
 
 function App() {
   const [todos, dispatch] = useReducer(reducer, mockData);
@@ -74,19 +75,23 @@ function App() {
     });
   }, []);
 
+  const memoizedDispatch = useMemo(() => {
+    return {
+      onCreate,
+      onUpdate,
+      onDelete,
+    };
+  }, []);
+
   return (
       <div className="App">
         <Header/>
-        <TodoContext.Provider value={{
-          todos,
-          onCreate,
-          onUpdate,
-          onDelete,
-        }}
-        >
-          <Editor/>
-          <List/>
-        </TodoContext.Provider>
+        <TodoStateContext.Provider value={todos}>
+          <TodoDispatchContext.Provider value={memoizedDispatch}>
+            <Editor/>
+            <List/>
+          </TodoDispatchContext.Provider>
+        </TodoStateContext.Provider>
       </div>
   )
 }

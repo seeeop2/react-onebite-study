@@ -1,7 +1,9 @@
 import './Editor.css';
-import {useRef, useState} from 'react';
+import {useContext, useRef, useState} from 'react';
+import {TodoContext} from '../App';
 
-const Editor = ({onCreate}) => {
+const Editor = () => {
+  const {onCreate} = useContext(TodoContext);
   const [content, setContent] = useState('');
   const contentRef = useRef();
 
@@ -26,12 +28,11 @@ const Editor = ({onCreate}) => {
 
   return (
       <div className="Editor">
-        <input
-            ref={contentRef}
-            value={content}
-            onKeyDown={onKeydown}
-            onChange={onChangeContent}
-            placeholder="새로운 Todo..."
+        <input ref={contentRef}
+               value={content}
+               onKeyDown={onKeydown}
+               onChange={onChangeContent}
+               placeholder="새로운 Todo..."
         />
         <button onClick={onSubmit}>추가</button>
       </div>
